@@ -47,7 +47,14 @@ app.post('/api/users', (req, res) => {
 });
 
 app.patch('/api/users/:id', (req, res) => {
-    res.json({ message: `PATCH request received for user with ID ${req.params.id}` });
+    const body=req.body;
+    users.forEach((user,index)=>{
+        user.id==req.params.id ? users[index]={...user,...body} : user;
+    }
+    );
+    fs.writeFile('./MOCK_DATA.json', JSON.stringify(users), (err,data) => {
+        res.json({ message: `PATCH request received for user with ID ${req.params.id}` });
+    });
 });
 
 app.delete('/api/users/:id', (req, res) => {
